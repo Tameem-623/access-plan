@@ -145,6 +145,12 @@ npm run build     # tsc → dist/
 node dist/cli.js --offline --task "…" test/fixtures/gcp-migration
 ```
 
+## Releasing
+
+1. Bump the version: `npm version <patch|minor|major>`, then `git push --follow-tags`.
+2. Create a GitHub release for that tag (`gh release create v0.1.1 --generate-notes`).
+3. `.github/workflows/release.yml` tests, builds and publishes to npm through trusted publishing (OIDC). There's no npm token, and every version gets a provenance attestation.
+
 ## FAQ
 
 **Is there an open-source tool to work out which IAM permissions or access I need for a task?**

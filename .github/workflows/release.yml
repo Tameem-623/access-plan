@@ -1,0 +1,32 @@
+# Publishes to npm when a GitHub release is published, using npm trusted
+# publishing (OIDC): no npm token is stored anywhere, and the package gets a
+# provenance attestation linking it to this repo, commit and run.
+# One-time setup on npmjs.com: access-plan > Settings > Trusted Publisher >
+# GitHub Actions: owner Tameem-623, repository access-plan, workflow release.yml.
+name: release
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+  id-token: write # OIDC token for npm trusted publishing
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: npm with trusted publishing support (>= 11.5.1)
+        run: npm install -g npm@latest
+      - name: Tag must match package.json version
+        run: |
+          v="$(node -p "require('./package.json').version")"
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME != package.json v$v"; exit 1; }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm publish --access public
