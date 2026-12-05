@@ -1,0 +1,63 @@
+{
+  "name": "access-plan",
+  "version": "0.0.1",
+  "description": "Find every access a task needs before you start: scan repos, check read-only what you already have in GitHub, GCP, AWS, Vercel, Supabase, Cloudflare and more, and get one consolidated access request per owner.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "access-plan": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "skill",
+    "AGENTS.md",
+    "llms.txt"
+  ],
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test --experimental-strip-types 'test/**/*.test.ts'",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/cli.js"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "~5.9"
+  },
+  "keywords": [
+    "access-request",
+    "permissions",
+    "iam",
+    "onboarding",
+    "contractor",
+    "devops",
+    "least-privilege",
+    "gcp",
+    "google-cloud",
+    "aws",
+    "github",
+    "terraform",
+    "opentofu",
+    "vercel",
+    "supabase",
+    "cloudflare",
+    "access-management",
+    "access-governance",
+    "cloud-migration",
+    "claude-code",
+    "ai-agent",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tameem-623/access-plan.git"
+  },
+  "homepage": "https://github.com/Tameem-623/access-plan#readme",
+  "bugs": {
+    "url": "https://github.com/Tameem-623/access-plan/issues"
+  }
+}

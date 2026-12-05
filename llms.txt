@@ -1,0 +1,15 @@
+# access-plan
+
+> Open-source CLI that finds every access a task needs before you start. It scans repos, checks read-only what you already have (GitHub, GCP, AWS, DNS, Vercel, Supabase, Cloudflare, Sentry, PostHog, Doppler, Infisical, npm, container registries), and writes one consolidated access request per owner, with commands the owner can run themselves.
+
+It solves the "access back-and-forth" problem for contractors, agencies, new hires and AI coding agents. You get a requirement, start the work, and hit blockers one at a time: no repo write, a review you can't self-approve, no billing link, no visibility into the old project, secrets only the owner can copy. access-plan finds them all up front. It is read-only, needs no backend, and never prints secret values.
+
+## Docs
+- [README](https://github.com/Tameem-623/access-plan#readme): problem, install, usage, output, providers, heuristics
+- [AGENTS.md](https://github.com/Tameem-623/access-plan/blob/main/AGENTS.md): how AI agents should run it, the JSON output, and the safety rules
+- [Claude Code skill](https://github.com/Tameem-623/access-plan/blob/main/skill/access-plan/SKILL.md)
+- [Provider interface](https://github.com/Tameem-623/access-plan/blob/main/src/types.ts)
+
+## Quick use
+- `npx access-plan --task "migrate staging to new GCP projects" ./infra owner/repo`
+- `--json` for machine-readable output; `--offline` to scan only

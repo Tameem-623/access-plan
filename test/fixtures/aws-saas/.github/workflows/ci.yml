@@ -1,0 +1,19 @@
+name: ci
+on: [push]
+permissions:
+  id-token: write
+jobs:
+  deploy:
+    environment: production
+    runs-on: ubuntu-latest
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::111122223333:role/gh-deployer
+          aws-region: me-south-1
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+      - run: npx vercel deploy --token ${{ secrets.VERCEL_TOKEN }}
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}

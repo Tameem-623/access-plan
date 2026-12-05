@@ -1,0 +1,1 @@
+{ "projects": { "default": "acme-app-staging", "production": "acme-app-prod" } }

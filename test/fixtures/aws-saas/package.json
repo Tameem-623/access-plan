@@ -1,0 +1,1 @@
+{ "name": "acme-web", "dependencies": { "@sentry/node": "^8.0.0", "posthog-js": "^1.0.0" } }

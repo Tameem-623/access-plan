@@ -1,0 +1,20 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  id-token: write
+jobs:
+  apply:
+    if: vars.STAGING_READY == 'true'
+    environment: Staging
+    runs-on: ubuntu-latest
+    env:
+      GCP_PROJECT: acme-app-staging
+    steps:
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/123456789/locations/global/workloadIdentityPools/gh/providers/gh-oidc
+          service_account: deployer@acme-app-staging.iam.gserviceaccount.com
+      - run: echo "${{ secrets.SLACK_WEBHOOK }} ${{ secrets.GITHUB_TOKEN }} ${{ vars.GCP_WIF_PROVIDER }}"
