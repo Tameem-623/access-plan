@@ -1,6 +1,6 @@
 {
   "name": "access-plan",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Find every access a task needs before you start: scan repos, check read-only what you already have in GitHub, GCP, AWS, Vercel, Supabase, Cloudflare and more, and get one consolidated access request per owner.",
   "license": "MIT",
   "type": "module",

@@ -30,8 +30,8 @@ No backend and no SaaS. Nothing is changed, and secret values are never read or 
 ## Install
 
 ```bash
-npm i -g access-plan     # once published; until then:
-git clone https://github.com/Tameem-623/access-plan && cd access-plan && npm i && npm run build && npm link
+npx access-plan --help   # no install
+npm i -g access-plan     # or install globally
 ```
 
 Requires Node ≥ 22.6. Optional: `gh`, `gcloud`, `aws`, `dig`, and `vercel`, `supabase`, `wrangler`, `doppler` or `npm` for the checks.
